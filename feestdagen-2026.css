@@ -32,3 +32,31 @@
 .kvf-close:focus-visible,.kvf-confirm:focus-visible{outline:3px solid #b68b53;outline-offset:3px}
 @media(max-width:500px){.kvf-shell{padding:27px 19px 22px}.kvf-logo{width:77px;height:87px}.kvf-cap{transform:rotate(18deg) scale(.8);left:35px;top:-16px}.kvf-message{font-size:13px;line-height:1.65}.kvf-hours{padding:15px 15px}.kvf-hours h3{font-size:18px!important}.kvf-title{font-size:clamp(26px,8vw,34px)!important}.kvf-hours dl>div{font-size:12px}.kvf-thanks{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.kvf-modal{scroll-behavior:auto}}
+
+/* Kerstcorrectie: popup gecentreerd op elke schermgrootte */
+dialog.kvf-modal{
+  position:fixed!important;
+  inset:50% auto auto 50%!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+  width:min(560px,calc(100vw - 28px))!important;
+  max-width:calc(100vw - 28px)!important;
+  max-height:calc(100dvh - 28px)!important;
+  overflow:auto!important;
+  box-sizing:border-box!important;
+}
+.kvf-brand{min-height:112px}
+.kvf-logo-christmas{
+  width:110px!important;height:106px!important;max-width:100%;
+  object-fit:contain!important;filter:none!important;
+}
+.kvf-logo-christmas + .kvf-cap{display:none!important}
+@media(max-width:500px){
+  dialog.kvf-modal{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important}
+  .kvf-brand{min-height:96px}
+  .kvf-logo-christmas{width:99px!important;height:96px!important}
+}
