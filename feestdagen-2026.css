@@ -1,0 +1,34 @@
+/* Klaas Vis — feestdagenbericht 2026/2027. Geïsoleerde opmaak. */
+.kvf-modal{padding:0;border:0;border-radius:20px;box-shadow:0 28px 90px rgba(8,21,34,.34);color:#182b43;background:#fffaf6;width:min(560px,calc(100vw - 28px));max-height:min(92dvh,850px);overflow-y:auto;overscroll-behavior:contain}
+.kvf-modal::backdrop{background:rgba(13,25,40,.69);backdrop-filter:blur(5px)}
+.kvf-shell{position:relative;text-align:center;padding:clamp(25px,5vw,39px) clamp(20px,5vw,44px) 25px;border:1px solid rgba(198,166,115,.45);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 90% 15%,rgba(232,208,175,.42),transparent 40%),linear-gradient(180deg,#fffdfa,#f7ece4)}
+.kvf-shell:before,.kvf-shell:after{content:"";position:absolute;pointer-events:none;width:145px;height:145px;opacity:.5;background:radial-gradient(circle at 36% 33%,#b4d2bf 0 5px,transparent 6px),radial-gradient(circle at 62% 57%,#c94140 0 6px,transparent 7px),repeating-conic-gradient(from 25deg at 50% 50%,transparent 0 26deg,#708a67 27deg 32deg,transparent 33deg 60deg)}
+.kvf-shell:before{top:-78px;left:-63px;transform:rotate(22deg)}
+.kvf-shell:after{bottom:-85px;right:-63px;transform:rotate(199deg)}
+.kvf-close{position:absolute;top:14px;right:14px;z-index:4;width:38px;height:38px;border:1px solid rgba(32,47,63,.12);background:#fffaf8;color:#182b43;border-radius:50%;font-size:25px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px rgba(16,28,40,.08)}
+.kvf-close:hover{background:#f4e9e2}
+.kvf-brand{position:relative;display:inline-flex;justify-content:center;align-items:center;margin:0 auto 15px}
+.kvf-logo{display:block;width:94px;height:105px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(27,39,73,.1))}
+.kvf-cap{position:absolute;z-index:2;top:-15px;left:45px;width:62px;height:40px;transform:rotate(18deg);pointer-events:none}
+.kvf-cap:before{content:"";position:absolute;left:3px;top:0;width:54px;height:32px;background:#b21c28;clip-path:polygon(5% 90%,35% 12%,62% 0,95% 100%);border-radius:8px}
+.kvf-cap:after{content:"";position:absolute;left:0;bottom:1px;width:52px;height:12px;background:#fff;border-radius:16px;box-shadow:1px 2px 6px #b69b8a}
+.kvf-pom{position:absolute;z-index:3;top:12px;right:-6px;background:#fff;width:16px;height:16px;border-radius:50%;box-shadow:0 2px 7px #bbaaa0}
+.kvf-eyebrow{display:block;color:#a27f58;font-size:10px;font-weight:800;letter-spacing:2.4px;margin:6px 0 15px}
+.kvf-title{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(28px,5.1vw,39px)!important;font-weight:700;letter-spacing:-.03em;line-height:1.21!important;margin:0 0 16px!important;color:#182b43!important}
+.kvf-title span{display:block;color:#9e1d24!important}
+.kvf-divider{display:flex;align-items:center;justify-content:center;gap:14px;color:#a52c31;margin:13px auto 17px;font-size:20px}
+.kvf-divider:before,.kvf-divider:after{content:"";width:64px;height:1px;background:#cda8a0}
+.kvf-message{font-size:14px;line-height:1.78;color:#48586b;margin:0 auto 19px;max-width:455px}
+.kvf-hours{padding:18px 22px;background:rgba(255,255,255,.77);border:1px solid #e8d7c3;border-radius:12px;text-align:left}
+.kvf-hours h3{font-family:Georgia,'Times New Roman',serif!important;text-align:center;font-size:21px!important;color:#182b43;margin:0 0 12px;font-weight:700}
+.kvf-hours dl{margin:0}
+.kvf-hours dl>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #eee4dc;font-size:13px}
+.kvf-hours dl>div:last-child{border-bottom:0}
+.kvf-hours dt{font-weight:600;color:#263a4d}
+.kvf-hours dd{margin:0;color:#9d1c28;font-weight:750}
+.kvf-thanks{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:#26384d;font-style:italic;margin:19px auto 18px;max-width:450px}
+.kvf-confirm{border:0;border-radius:8px;background:#931d26;color:#fff;padding:13px 36px;font:700 14px inherit;cursor:pointer;min-width:145px;min-height:44px}
+.kvf-confirm:hover{background:#7a1520}
+.kvf-close:focus-visible,.kvf-confirm:focus-visible{outline:3px solid #b68b53;outline-offset:3px}
+@media(max-width:500px){.kvf-shell{padding:27px 19px 22px}.kvf-logo{width:77px;height:87px}.kvf-cap{transform:rotate(18deg) scale(.8);left:35px;top:-16px}.kvf-message{font-size:13px;line-height:1.65}.kvf-hours{padding:15px 15px}.kvf-hours h3{font-size:18px!important}.kvf-title{font-size:clamp(26px,8vw,34px)!important}.kvf-hours dl>div{font-size:12px}.kvf-thanks{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.kvf-modal{scroll-behavior:auto}}
