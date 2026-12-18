@@ -61,40 +61,47 @@ dialog.kvf-modal{
   .kvf-logo-christmas{width:99px!important;height:96px!important}
 }
 
-/* Kerstlogo uitgesneden zonder omliggend afbeeldingskader.
-   Alleen de originele versiering en het volledige Klaas Vis-merkteken blijven zichtbaar. */
+
+/* DEFINITIEVE LOGOCORRECTIE — volledig logo zonder vergroten of uitsnijden. */
 body .kvf-brand{
   position:relative!important;
-  display:block!important;
-  width:170px!important;
-  height:199px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:155px!important;
+  height:auto!important;
   min-height:0!important;
-  margin:2px auto 10px!important;
-  overflow:hidden!important;
+  margin:0 auto 15px!important;
+  overflow:visible!important;
+  padding:0!important;
+  background:transparent!important;
   border:0!important;
   border-radius:0!important;
-  background:transparent!important;
   box-shadow:none!important;
 }
 body .kvf-brand .kvf-logo-christmas{
-  position:absolute!important;
+  position:static!important;
   display:block!important;
-  width:292px!important;
+  width:155px!important;
   height:auto!important;
-  max-width:none!important;
+  max-width:100%!important;
   max-height:none!important;
-  left:50%!important;
-  top:-5px!important;
-  transform:translateX(-50%)!important;
-  object-fit:initial!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  inset:auto!important;
+  margin:0!important;
+  padding:0!important;
   border:0!important;
   border-radius:0!important;
   outline:0!important;
   background:transparent!important;
   box-shadow:none!important;
   mix-blend-mode:multiply;
+  image-rendering:auto;
 }
+body .kvf-shell:before,body .kvf-shell:after{opacity:.35}
 @media(max-width:500px){
-  body .kvf-brand{width:152px!important;height:176px!important;margin:0 auto 8px!important}
-  body .kvf-brand .kvf-logo-christmas{width:259px!important;top:-4px!important}
+  body .kvf-brand{width:136px!important;height:auto!important;margin:0 auto 12px!important}
+  body .kvf-brand .kvf-logo-christmas{width:136px!important;height:auto!important}
 }
