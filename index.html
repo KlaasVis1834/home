@@ -102,6 +102,7 @@
 
   <!-- Warm Klaas Vis V2: uitsluitend vormgeving, bestaande functies behouden -->
   <link rel="stylesheet" href="klaasvis-warm-v2.css?v=4" />
+  <link rel="stylesheet" href="feestdagen-2026.css?v=1" />
 </head>
 <body>
   <div class="bg-blur bg-blur-1"></div>
@@ -801,6 +802,56 @@
         }catch(err){console.error('BESTEMD EmailJS verzending mislukt',err);status.textContent='Verzenden is niet gelukt. Mailt u naar info@mijnbestemd.nl of probeert u het later opnieuw.';}
         finally{sending=false;submit.disabled=false;}
       });
+    })();
+  </script>
+
+
+  <!-- Tijdelijke feestdagenpop-up Klaas Vis: 18 december 2026 t/m 1 januari 2027 -->
+  <dialog id="kv-feestdagen-modal" class="kvf-modal" aria-labelledby="kvf-title" aria-describedby="kvf-message">
+    <div class="kvf-shell">
+      <button type="button" class="kvf-close" data-kvf-close aria-label="Feestdagenbericht sluiten">×</button>
+      <div class="kvf-brand">
+        <img class="kvf-logo" src="logo.png" alt="Logo Assurantiekantoor Klaas Vis" width="94" height="105">
+        <span class="kvf-cap" aria-hidden="true"><span class="kvf-pom"></span></span>
+      </div>
+      <span class="kvf-eyebrow">ASSURANTIEKANTOOR KLAAS VIS</span>
+      <h2 id="kvf-title" class="kvf-title">Fijne feestdagen en een <span>gelukkig nieuwjaar</span></h2>
+      <div class="kvf-divider" aria-hidden="true">❄</div>
+      <p class="kvf-message" id="kvf-message">
+        Hartelijk dank voor het vertrouwen dat u ons het afgelopen jaar heeft gegeven.
+        Wij waarderen het dat wij u mogen ondersteunen bij uw verzekeringen
+        en staan ook in het nieuwe jaar graag voor u klaar met persoonlijk advies.
+      </p>
+      <div class="kvf-hours" aria-label="Aangepaste openingstijden tijdens de feestdagen">
+        <h3>Aangepaste openingstijden</h3>
+        <dl>
+          <div><dt>Eerste kerstdag (25 december)</dt><dd>Gesloten</dd></div>
+          <div><dt>Tweede kerstdag (26 december)</dt><dd>Gesloten</dd></div>
+          <div><dt>Nieuwjaarsdag (1 januari)</dt><dd>Gesloten</dd></div>
+        </dl>
+      </div>
+      <p class="kvf-thanks">Wij wensen u fijne feestdagen en een gezond, voorspoedig en veilig 2027!</p>
+      <button type="button" class="kvf-confirm" data-kvf-close>Sluiten</button>
+    </div>
+  </dialog>
+  <script id="kvf-seasonal-script">
+    (() => {
+      const dialog = document.getElementById('kv-feestdagen-modal');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      // Automatisch alleen tijdens kerst en de jaarwisseling 2026/2027.
+      const today = new Date();
+      const iso = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
+      if (iso < '2026-12-18' || iso > '2027-01-01') return;
+      const storageKey = 'klaasvis-feestdagen-2026-bekeken';
+      try { if (sessionStorage.getItem(storageKey) === '1') return; } catch (_) {}
+      const close = () => {
+        dialog.close();
+        try { sessionStorage.setItem(storageKey,'1'); } catch (_) {}
+      };
+      dialog.querySelectorAll('[data-kvf-close]').forEach(button => button.addEventListener('click', close));
+      dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+      dialog.addEventListener('cancel', () => { try { sessionStorage.setItem(storageKey,'1'); } catch (_) {} });
+      window.addEventListener('load', () => { if (!dialog.open) dialog.showModal(); }, { once: true });
     })();
   </script>
 
