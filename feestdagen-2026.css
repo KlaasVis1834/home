@@ -103,3 +103,11 @@ body .kvf-brand .kvf-logo-christmas{
   body .kvf-brand{width:145px!important;margin-bottom:10px!important}
   body .kvf-brand .kvf-logo-christmas{width:140px!important;height:auto!important}
 }
+
+/* Nieuwjaarslogo 2027 — volledige weergave met subtiel vuurwerk */
+body .kvf-brand{width:215px!important;margin:0 auto 13px!important;height:auto!important;overflow:visible!important}
+body .kvf-brand .kvf-logo-christmas{position:static!important;width:205px!important;height:auto!important;max-width:100%!important;object-fit:contain!important;transform:none!important;mix-blend-mode:normal!important;image-rendering:auto}
+@media(max-width:500px){
+  body .kvf-brand{width:178px!important}
+  body .kvf-brand .kvf-logo-christmas{width:170px!important;height:auto!important}
+}
