@@ -824,8 +824,6 @@
       <div class="kvf-hours" aria-label="Aangepaste openingstijden tijdens de feestdagen">
         <h3>Aangepaste openingstijden</h3>
         <dl>
-          <div><dt>Eerste kerstdag (25 december)</dt><dd>Gesloten</dd></div>
-          <div><dt>Tweede kerstdag (26 december)</dt><dd>Gesloten</dd></div>
           <div><dt>Oudjaarsdag (31 december)</dt><dd>Gesloten</dd></div>
           <div><dt>Nieuwjaarsdag (1 januari)</dt><dd>Gesloten</dd></div>
         </dl>
@@ -841,7 +839,7 @@
       // Automatisch alleen tijdens kerst en de jaarwisseling 2026/2027.
       const today = new Date();
       const iso = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
-      if (iso < '2026-12-18' || iso > '2027-01-01') return;
+      if (iso < '2026-12-30' || iso > '2027-01-01') return;
       const storageKey = 'klaasvis-feestdagen-2026-bekeken';
       try { if (sessionStorage.getItem(storageKey) === '1') return; } catch (_) {}
       const close = () => {
